@@ -6,7 +6,7 @@ services:
     restart: unless-stopped
     ports:
       - "8211:8211/udp"   # game traffic
-      - "25575:25575/udp" # RCON
+      - "25576:25575/tcp" # RCON (host 25576 -> container 25575; 25575 is caught in a Windows/Hyper-V reserved port range under WSL2)
     environment:
       # Server identity
       SERVER_NAME: "My Palworld Server"
