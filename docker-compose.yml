@@ -1,0 +1,37 @@
+services:
+  palworld:
+    build: .
+    image: palworld-server:local
+    container_name: palworld-server
+    restart: unless-stopped
+    ports:
+      - "8211:8211/udp"   # game traffic
+      - "25575:25575/udp" # RCON
+    environment:
+      # Server identity
+      SERVER_NAME: "My Palworld Server"
+      SERVER_DESCRIPTION: ""
+      SERVER_PASSWORD: ""
+      ADMIN_PASSWORD: "changeme"
+
+      # Player limits
+      PLAYERS: "16"
+
+      # Performance
+      MULTITHREADING: "true"
+      RCON_ENABLED: "true"
+      RCON_PORT: "25575"
+
+      # Save interval (seconds)
+      BACKUP_ENABLED: "true"
+      BACKUP_CRON_EXPRESSION: "0 * * * *"
+
+      # Timezone
+      TZ: "UTC"
+    volumes:
+      # Persist saves written by the running server back to the host.
+      # Remove this volume block if you want a fully immutable image instead.
+      - palworld-saves:/palworld/Pal/Saved/SaveGames
+
+volumes:
+  palworld-saves:
