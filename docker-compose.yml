@@ -32,6 +32,10 @@ services:
       # Persist saves written by the running server back to the host.
       # Remove this volume block if you want a fully immutable image instead.
       - palworld-saves:/palworld/Pal/Saved/SaveGames
+      # Persist Config so GameUserSettings.ini's DedicatedServerName (which
+      # save under SaveGames/0/ the server loads) survives container recreates.
+      - palworld-config:/palworld/Pal/Saved/Config
 
 volumes:
   palworld-saves:
+  palworld-config:
